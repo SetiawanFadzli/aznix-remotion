@@ -1,0 +1,35 @@
+========================================================================
+     PANDUAN MENJALANKAN AZNIX REMOTION STUDIO DI KOMPUTER BARU
+========================================================================
+
+A. JIKA PINDAH KE KOMPUTER WINDOWS (100% PORTABEL TANPA INSTALL):
+------------------------------------------------------------------------
+1. Salin seluruh folder "AznixRemotion" ke komputer baru.
+2. Cukup klik ganda (double-click):
+   👉 JALANKAN_APLIKASI.bat  (atau START.bat)
+3. Aplikasi otomatis menyala dan browser langsung terbuka ke:
+   http://localhost:3001
+   (Komputer Windows TIDAK PERLU install Node.js karena sudah dibundel).
+
+------------------------------------------------------------------------
+B. JIKA PINDAH KE KOMPUTER MAC (M1 / M2 / M3 / APPLE SILICON):
+------------------------------------------------------------------------
+Karena Mac menggunakan arsitektur prosesor yang berbeda (ARM64 / macOS),
+binary Windows (.exe & .bat) tidak bisa dijalankan langsung di macOS.
+Namun aplikasi ini 100% sangat kompatibel dan lancar di Mac:
+
+1. Di Mac, pasang Node.js sekali saja dari: https://nodejs.org/ (versi LTS)
+2. Buka folder "AznixRemotion" di Finder Mac.
+3. Klik ganda file:
+   👉 JALANKAN_DI_MAC.command
+   (Jika muncul izin, buka Terminal di folder tersebut lalu ketik:
+    chmod +x JALANKAN_DI_MAC.command)
+4. Script akan otomatis mengkonfigurasi paket Mac M1 dan langsung
+   membuka browser ke http://localhost:3001!
+
+------------------------------------------------------------------------
+CATATAN TAMBAHAN:
+------------------------------------------------------------------------
+- Untuk mematikan aplikasi, cukup tutup jendela terminalnya atau Ctrl + C.
+- Hasil render MP4 tersimpan di: AznixRemotion/public/renders/
+========================================================================

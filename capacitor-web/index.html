@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AznixRemotion</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      min-height: 100vh;
+      background: #fff8f9;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: #ffffff;
+      border: 1px solid #fce7f3;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(244, 114, 182, 0.12);
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: #fdf2f8;
+      color: #db2777;
+      border: 1px solid #fbcfe8;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 20px; font-weight: 700; color: #1e293b; margin-bottom: 8px; }
+    p { font-size: 13px; color: #64748b; line-height: 1.5; margin-bottom: 16px; }
+    .spinner {
+      width: 34px; height: 34px;
+      border: 3px solid #fbcfe8;
+      border-top-color: #ec4899;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 12px auto 16px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .hidden { display: none; }
+    label { display: block; text-align: left; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 6px; }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #f9a8d4;
+      border-radius: 12px;
+      font-size: 14px;
+      color: #0f172a;
+      outline: none;
+      margin-bottom: 12px;
+    }
+    input:focus { border-color: #ec4899; box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.15); }
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(to right, #fb7185, #ec4899);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:active { opacity: 0.9; }
+    .link-btn {
+      background: none;
+      color: #db2777;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 8px;
+      padding: 6px;
+      text-decoration: underline;
+    }
+    .hint { font-size: 11px; color: #94a3b8; margin-top: 12px; text-align: left; line-height: 1.5; }
+    .error { font-size: 12px; color: #e11d48; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">AznixRemotion Studio</div>
+    <div id="loadingView">
+      <div class="spinner"></div>
+      <h1 id="loadingTitle">Menghubungkan ke Server Render...</h1>
+      <p id="targetLabel"></p>
+      <button id="changeUrlBtn" class="link-btn" type="button">Ganti Alamat Server</button>
+    </div>
+
+    <div id="configView" class="hidden">
+      <h1>Atur Server Render</h1>
+      <p>Masukkan URL Cloud Server (Hugging Face Spaces / VPS) atau IP lokal PC Anda.</p>
+      <div id="errorMsg" class="error hidden"></div>
+      <label for="serverUrlInput">Alamat Server Render (URL)</label>
+      <input id="serverUrlInput" type="url" placeholder="https://nama-space.hf.space" />
+      <button id="connectBtn">Hubungkan &amp; Buka Aplikasi</button>
+      <div class="hint">
+        <b>Cloud Gratis (PC boleh mati):</b><br/>
+        <code>https://username-aznix-remotion.hf.space</code><br/><br/>
+        <b>Lokal Wi-Fi (PC nyala):</b><br/>
+        <code>http://192.168.1.15:3001</code>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_URL = "http://192.168.1.15:3001";
+    const STORAGE_KEY = "aznix_server_url";
+
+    const loadingView = document.getElementById("loadingView");
+    const configView = document.getElementById("configView");
+    const loadingTitle = document.getElementById("loadingTitle");
+    const targetLabel = document.getElementById("targetLabel");
+    const serverUrlInput = document.getElementById("serverUrlInput");
+    const connectBtn = document.getElementById("connectBtn");
+    const changeUrlBtn = document.getElementById("changeUrlBtn");
+    const errorMsg = document.getElementById("errorMsg");
+
+    let activeController = null;
+
+    function normalizeUrl(raw) {
+      let val = (raw || "").trim().replace(/\/+$/, "");
+      if (val && !/^https?:\/\//i.test(val)) {
+        val = "https://" + val;
+      }
+      return val || DEFAULT_URL;
+    }
+
+    function showConfig(url, errText) {
+      if (activeController) {
+        activeController.abort();
+        activeController = null;
+      }
+      loadingView.classList.add("hidden");
+      configView.classList.remove("hidden");
+      serverUrlInput.value = url;
+      if (errText) {
+        errorMsg.textContent = errText;
+        errorMsg.classList.remove("hidden");
+      } else {
+        errorMsg.classList.add("hidden");
+      }
+    }
+
+    async function tryConnect(url) {
+      loadingView.classList.remove("hidden");
+      configView.classList.add("hidden");
+      errorMsg.classList.add("hidden");
+
+      const isCloud = url.startsWith("https://");
+      const timeoutMs = isCloud ? 15000 : 3500;
+      loadingTitle.textContent = isCloud
+        ? "Menghubungkan ke Cloud Server..."
+        : "Menghubungkan ke Server Lokal...";
+      targetLabel.textContent = url;
+
+      activeController = new AbortController();
+      const timer = setTimeout(() => activeController && activeController.abort(), timeoutMs);
+
+      try {
+        await fetch(url, { mode: "no-cors", cache: "no-store", signal: activeController.signal });
+        clearTimeout(timer);
+        localStorage.setItem(STORAGE_KEY, url);
+        window.location.replace(url);
+      } catch (err) {
+        clearTimeout(timer);
+        showConfig(url, "Tidak dapat terhubung ke " + url);
+      }
+    }
+
+    changeUrlBtn.addEventListener("click", () => {
+      const current = normalizeUrl(localStorage.getItem(STORAGE_KEY) || DEFAULT_URL);
+      showConfig(current, "");
+    });
+
+    connectBtn.addEventListener("click", () => {
+      const nextUrl = normalizeUrl(serverUrlInput.value);
+      tryConnect(nextUrl);
+    });
+
+    const savedUrl = normalizeUrl(localStorage.getItem(STORAGE_KEY) || DEFAULT_URL);
+    tryConnect(savedUrl);
+  </script>
+</body>
+</html>

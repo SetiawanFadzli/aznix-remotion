@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# Portable Windows Node runtime (too large for Git & not needed on Docker)
+runtime/
+
+# Rendered videos
+public/renders/*
+!public/renders/.gitkeep
+
+# Android build artifacts & local Gradle cache
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
+*.apk
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

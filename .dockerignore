@@ -1,0 +1,10 @@
+node_modules
+.next
+android
+capacitor-web
+runtime
+out
+public/renders/*
+.git
+*.apk
+*.log

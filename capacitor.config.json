@@ -1,0 +1,13 @@
+{
+  "appId": "com.aznix.remotion",
+  "appName": "AznixRemotion",
+  "webDir": "capacitor-web",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true,
+    "allowNavigation": ["*"]
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}
