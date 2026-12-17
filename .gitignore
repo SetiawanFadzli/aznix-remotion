@@ -3,7 +3,12 @@ node_modules/
 
 # Next.js build output
 .next/
+.next-apk/
 out/
+
+# Archives
+*.rar
+*.zip
 
 # Portable Windows Node runtime (too large for Git & not needed on Docker)
 runtime/

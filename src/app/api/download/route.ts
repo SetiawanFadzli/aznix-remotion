@@ -12,7 +12,11 @@ export async function GET(req: NextRequest) {
 
   // Sanitize filename to prevent directory traversal
   const safeFilename = path.basename(fileParam);
-  if (!safeFilename.endsWith(".mp4") && !safeFilename.endsWith(".webm")) {
+  if (
+    !safeFilename.endsWith(".mp4") &&
+    !safeFilename.endsWith(".webm") &&
+    !safeFilename.endsWith(".mov")
+  ) {
     return NextResponse.json({ error: "Format file tidak valid" }, { status: 400 });
   }
 
@@ -37,10 +41,16 @@ export async function GET(req: NextRequest) {
     },
   });
 
+  const contentType = safeFilename.endsWith(".webm")
+    ? "video/webm"
+    : safeFilename.endsWith(".mov")
+    ? "video/quicktime"
+    : "video/mp4";
+
   return new Response(webStream, {
     status: 200,
     headers: {
-      "Content-Type": "video/mp4",
+      "Content-Type": contentType,
       "Content-Length": stat.size.toString(),
       "Content-Disposition": `attachment; filename="${safeFilename}"`,
       "Cache-Control": "public, max-age=3600",

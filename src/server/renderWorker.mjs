@@ -3,6 +3,7 @@ import fs from "fs";
 import os from "os";
 import { bundle } from "@remotion/bundler";
 import { renderMedia, selectComposition } from "@remotion/renderer";
+import { verifyPcRenderAllowed } from "./pcTimeGuard.mjs";
 
 const PERSISTENT_BUNDLE_DIR = path.join(os.tmpdir(), "aznix-remotion-bundle");
 const BUNDLE_META_PATH = path.join(PERSISTENT_BUNDLE_DIR, ".bundle-meta.json");
@@ -36,9 +37,15 @@ export async function renderVideo({
   compositionId = "DynamicVideo-Landscape-720p",
   durationInFrames = 180,
   fps = 30,
+  pixelFormat = "yuv420p",
   outputLocation,
   onProgress,
 }) {
+  const timeCheck = await verifyPcRenderAllowed();
+  if (!timeCheck.allowed) {
+    throw new Error(timeCheck.reason || "Masa aktif render PC telah berakhir.");
+  }
+
   const entryPoint = path.resolve(
     process.cwd(),
     "src/remotion/dynamic/index.ts"
@@ -89,7 +96,14 @@ export async function renderVideo({
       ? Math.min(4, Math.max(2, Math.floor(cpuCount / 2)))
       : Math.min(6, Math.max(2, Math.floor(cpuCount * 0.75)));
 
-  console.log(`[Worker] Rendering ${compositionId} (${durationInFrames} frames, concurrency: ${concurrency}, 3D: ${uses3D})...`);
+  console.log(`[Worker] Rendering ${compositionId} (${durationInFrames} frames, pixelFormat: ${pixelFormat}, concurrency: ${concurrency}, 3D: ${uses3D})...`);
+
+  const codecOptions =
+    pixelFormat === "yuva420p"
+      ? { codec: "vp9" }
+      : pixelFormat === "yuva444p10le"
+      ? { codec: "prores", proResProfile: "4444" }
+      : { codec: "h264", crf: 14, x264Preset: "medium" };
 
   await renderMedia({
     composition: {
@@ -98,10 +112,8 @@ export async function renderVideo({
       fps,
     },
     serveUrl,
-    codec: "h264",
-    crf: 14,
-    x264Preset: "medium",
-    pixelFormat: "yuv420p",
+    ...codecOptions,
+    pixelFormat,
     imageFormat: "png",
     concurrency,
     ...(uses3D ? { chromiumOptions: { gl: "angle" } } : {}),

@@ -32,10 +32,10 @@ if (!fs.existsSync(nextBin)) {
   process.exit(1);
 }
 
-// Function to check if server on port 3001 is ready
+// Function to check if server on port 3003 is ready
 function checkServerReady() {
   return new Promise((resolve) => {
-    const req = http.get("http://localhost:3001", (res) => {
+    const req = http.get("http://localhost:3003", (res) => {
       resolve(true);
     });
     req.on("error", () => resolve(false));
@@ -50,20 +50,20 @@ async function main() {
   const isAlreadyRunning = await checkServerReady();
 
   if (isAlreadyRunning) {
-    console.log("\n[INFO] Server sudah aktif di http://localhost:3001");
+    console.log("\n[INFO] Server sudah aktif di http://localhost:3003");
     console.log("Membuka browser Anda sekarang...");
-    exec("start http://localhost:3001");
+    exec("start http://localhost:3003");
     return;
   }
 
-  console.log("  Memulai server lokal di port 3001...");
+  console.log("  Memulai server lokal di port 3003...");
 
-  const server = spawn(nodeBin, [nextBin, "start", "-p", "3001"], {
+  const server = spawn(nodeBin, [nextBin, "start", "-p", "3003"], {
     cwd: rootDir,
     env: {
       ...process.env,
       NODE_ENV: "production",
-      PORT: "3001",
+      PORT: "3003",
     },
     stdio: ["ignore", "pipe", "pipe"],
   });
@@ -102,8 +102,8 @@ async function main() {
     console.log("               AZNIX REMOTION STUDIO PORTABLE                ");
     console.log("==============================================================");
     console.log("  STATUS : Aplikasi Berhasil Aktif & Siap Digunakan!");
-    console.log("  URL    : http://localhost:3001");
-    const lanUrls = getLanUrls(3001);
+    console.log("  URL    : http://localhost:3003");
+    const lanUrls = getLanUrls(3003);
     if (lanUrls.length > 0) {
       console.log(`  HP/LAN : ${lanUrls.join(", ")}`);
     }
@@ -113,10 +113,10 @@ async function main() {
     console.log("  Untuk keluar / mematikan aplikasi, tekan Ctrl + C di sini.");
     console.log("==============================================================");
 
-    exec("start http://localhost:3001");
+    exec("start http://localhost:3003");
   } else {
     console.error("\n[PERINGATAN] Server butuh waktu lebih lama untuk merespons.");
-    console.error("Silakan buka manual browser Anda di http://localhost:3001");
+    console.error("Silakan buka manual browser Anda di http://localhost:3003");
   }
 
   // Graceful shutdown

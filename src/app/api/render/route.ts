@@ -4,9 +4,18 @@ import fs from "fs";
 import os from "os";
 import { spawn } from "child_process";
 import { renderJobs } from "@/lib/renderJobs";
+import { verifyPcRenderAllowed } from "@/server/pcTimeGuard.mjs";
 
 export async function POST(req: NextRequest) {
   try {
+    const timeCheck = await verifyPcRenderAllowed();
+    if (!timeCheck.allowed) {
+      return NextResponse.json(
+        { error: timeCheck.reason || "Masa aktif render PC telah berakhir." },
+        { status: 403 }
+      );
+    }
+
     const body = await req.json();
     const {
       code = "",
@@ -14,7 +23,22 @@ export async function POST(req: NextRequest) {
       fps = 30,
       aspectRatio = "16:9",
       quality = "720p",
+      pixelFormat = "yuv420p",
     } = body;
+
+    const validPixelFormats = [
+      "yuv420p",
+      "yuva420p",
+      "yuv422p",
+      "yuv444p",
+      "yuv420p10le",
+      "yuv422p10le",
+      "yuv444p10le",
+      "yuva444p10le",
+    ];
+    const safePixelFormat = validPixelFormats.includes(pixelFormat)
+      ? pixelFormat
+      : "yuv420p";
 
     if (!code || typeof code !== "string" || code.trim().length === 0) {
       return NextResponse.json(
@@ -61,7 +85,13 @@ export async function POST(req: NextRequest) {
       fs.mkdirSync(outputDir, { recursive: true });
     }
 
-    const outputFileName = `video-${Date.now()}.mp4`;
+    const fileExt =
+      safePixelFormat === "yuva420p"
+        ? "webm"
+        : safePixelFormat === "yuva444p10le"
+        ? "mov"
+        : "mp4";
+    const outputFileName = `video-${Date.now()}.${fileExt}`;
     const outputLocation = path.join(outputDir, outputFileName);
 
     // Initialize job in memory
@@ -82,6 +112,7 @@ export async function POST(req: NextRequest) {
         compositionId,
         durationInFrames,
         fps,
+        pixelFormat: safePixelFormat,
         outputLocation,
       }),
       "utf-8"

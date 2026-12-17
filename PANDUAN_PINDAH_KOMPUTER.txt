@@ -8,7 +8,7 @@ A. JIKA PINDAH KE KOMPUTER WINDOWS (100% PORTABEL TANPA INSTALL):
 2. Cukup klik ganda (double-click):
    👉 JALANKAN_APLIKASI.bat  (atau START.bat)
 3. Aplikasi otomatis menyala dan browser langsung terbuka ke:
-   http://localhost:3001
+   http://localhost:3003
    (Komputer Windows TIDAK PERLU install Node.js karena sudah dibundel).
 
 ------------------------------------------------------------------------

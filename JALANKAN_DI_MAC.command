@@ -32,13 +32,13 @@ fi
 
 # Jalankan server dan buka browser
 echo ""
-echo "  Memulai server lokal di port 3001..."
-node ./node_modules/next/dist/bin/next start -p 3001 &
+echo "  Memulai server lokal di port 3003..."
+node ./node_modules/next/dist/bin/next start -p 3003 &
 SERVER_PID=$!
 
 # Tunggu server aktif
 for i in {1..30}; do
-    if curl -s http://localhost:3001 >/dev/null; then
+    if curl -s http://localhost:3003 >/dev/null; then
         break
     fi
     sleep 0.5
@@ -49,13 +49,13 @@ echo "=============================================================="
 echo "           AZNIX REMOTION STUDIO (MACOS APPLE SILICON)        "
 echo "=============================================================="
 echo "  STATUS : Aplikasi Berhasil Aktif & Siap Digunakan!"
-echo "  URL    : http://localhost:3001"
+echo "  URL    : http://localhost:3003"
 echo ""
 echo "  Membuka browser otomatis..."
 echo "  Jangan tutup jendela Terminal ini selama menggunakan aplikasi."
 echo "  Untuk keluar, tekan Ctrl + C di sini."
 echo "=============================================================="
 
-open http://localhost:3001
+open http://localhost:3003
 
 wait $SERVER_PID

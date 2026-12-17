@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import dynamic from "next/dynamic";
+import { renderVideoClientSide } from "@/lib/clientRender";
 import {
   Play,
   Download,
@@ -16,8 +17,74 @@ import {
   Sparkles,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
   Zap,
 } from "lucide-react";
+
+type PixelFormatOption =
+  | "yuv420p"
+  | "yuva420p"
+  | "yuv422p"
+  | "yuv444p"
+  | "yuv420p10le"
+  | "yuv422p10le"
+  | "yuv444p10le"
+  | "yuva444p10le";
+
+const PIXEL_FORMAT_OPTIONS: {
+  value: PixelFormatOption;
+  label: string;
+  description: string;
+}[] = [
+  {
+    value: "yuv420p",
+    label: "yuv420p (Default)",
+    description:
+      "8-bit 4:2:0. Paling kompatibel untuk H.264 (.mp4), Adobe Stock, browser, dan pemutar video HP/PC.",
+  },
+  {
+    value: "yuva420p",
+    label: "yuva420p (Alpha)",
+    description:
+      "8-bit 4:2:0 dengan alpha channel (latar transparan). Otomatis memakai codec VP9 (.webm).",
+  },
+  {
+    value: "yuv422p",
+    label: "yuv422p",
+    description:
+      "8-bit 4:2:2. Sampling warna horizontal lebih rapat dari 4:2:0, cocok untuk editing.",
+  },
+  {
+    value: "yuv444p",
+    label: "yuv444p",
+    description:
+      "8-bit 4:4:4 tanpa pengurangan resolusi warna. Sangat tajam untuk teks & vektor, tapi sebagian HP/browser tidak mendukung H.264 4:4:4.",
+  },
+  {
+    value: "yuv420p10le",
+    label: "yuv420p10le (10-bit)",
+    description:
+      "10-bit 4:2:0. Gradasi warna lebih halus dan mengurangi color banding pada background gradien.",
+  },
+  {
+    value: "yuv422p10le",
+    label: "yuv422p10le (10-bit)",
+    description:
+      "10-bit 4:2:2. Detail warna dan gradasi tinggi untuk workflow editing profesional.",
+  },
+  {
+    value: "yuv444p10le",
+    label: "yuv444p10le (10-bit)",
+    description:
+      "10-bit 4:4:4. Akurasi warna dan ketajaman maksimal tanpa chroma subsampling.",
+  },
+  {
+    value: "yuva444p10le",
+    label: "yuva444p10le (10-bit Alpha)",
+    description:
+      "10-bit 4:4:4 dengan alpha channel (transparan). Otomatis memakai Apple ProRes 4444 (.mov).",
+  },
+];
 
 // Dynamically import player to avoid SSR hydration issues
 const DynamicRemotionPlayer = dynamic(
@@ -207,6 +274,8 @@ export default function HomePage() {
   const durationInFrames = Math.round(durationSeconds * fps);
   const [aspectRatio, setAspectRatio] = useState<"16:9" | "9:16" | "1:1">("16:9");
   const [quality, setQuality] = useState<"720p" | "1080p" | "4K">("720p");
+  const [pixelFormat, setPixelFormat] = useState<PixelFormatOption>("yuv420p");
+  const [isAdvanceOpen, setIsAdvanceOpen] = useState(false);
 
   // State to expand or collapse settings sidebar
   const [isSettingsOpen, setIsSettingsOpen] = useState(true);
@@ -218,6 +287,7 @@ export default function HomePage() {
   const [renderedResult, setRenderedResult] = useState<{
     downloadUrl: string;
     fileName: string;
+    blob?: Blob;
   } | null>(null);
 
   const handleRenderVideo = async () => {
@@ -226,11 +296,38 @@ export default function HomePage() {
       return;
     }
 
+    const isStandalone = process.env.NEXT_PUBLIC_STANDALONE_APK === "true";
+
     try {
       setIsRendering(true);
       setRenderProgress(0);
       setRenderStatusText("Memulai render...");
       setRenderedResult(null);
+
+      if (isStandalone) {
+        const result = await renderVideoClientSide({
+          code,
+          durationInFrames,
+          fps,
+          aspectRatio,
+          quality,
+          onProgress: (percent, renderedFrames, totalFrames) => {
+            setRenderProgress(percent);
+            setRenderStatusText(
+              `Merender: ${percent}% (${renderedFrames}/${totalFrames} f)`
+            );
+          },
+        });
+        const blobUrl = URL.createObjectURL(result.blob);
+        setIsRendering(false);
+        setRenderProgress(100);
+        setRenderedResult({
+          downloadUrl: blobUrl,
+          fileName: result.fileName,
+          blob: result.blob,
+        });
+        return;
+      }
 
       const response = await fetch("/api/render", {
         method: "POST",
@@ -243,6 +340,7 @@ export default function HomePage() {
           fps,
           aspectRatio,
           quality,
+          pixelFormat,
         }),
       });
 
@@ -519,6 +617,57 @@ export default function HomePage() {
                   </button>
                 </div>
               </div>
+
+              {/* Advance Setting */}
+              <div className="pt-2 border-t border-pink-50">
+                <button
+                  type="button"
+                  onClick={() => setIsAdvanceOpen((prev) => !prev)}
+                  className="w-full flex items-center justify-between text-xs font-semibold text-slate-600 hover:text-pink-600 transition-colors py-1"
+                >
+                  <span>Advance Setting</span>
+                  <ChevronDown
+                    className={`w-4 h-4 transition-transform duration-200 ${
+                      isAdvanceOpen ? "rotate-180 text-pink-500" : "text-slate-400"
+                    }`}
+                  />
+                </button>
+
+                {isAdvanceOpen && (
+                  <div className="mt-2 space-y-2">
+                    <div>
+                      <label
+                        htmlFor="pixel-format-select"
+                        className="text-xs text-slate-500 block mb-1.5 font-medium"
+                      >
+                        Pixel Format
+                      </label>
+                      <select
+                        id="pixel-format-select"
+                        value={pixelFormat}
+                        onChange={(e) =>
+                          setPixelFormat(e.target.value as PixelFormatOption)
+                        }
+                        className="w-full rounded-xl border border-pink-200 bg-slate-50/70 px-3 py-2 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-pink-300/40"
+                      >
+                        {PIXEL_FORMAT_OPTIONS.map((opt) => (
+                          <option key={opt.value} value={opt.value}>
+                            {opt.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="rounded-xl bg-pink-50/70 border border-pink-100 p-2.5 text-[11px] text-slate-600 leading-relaxed">
+                      {
+                        PIXEL_FORMAT_OPTIONS.find(
+                          (opt) => opt.value === pixelFormat
+                        )?.description
+                      }
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
           ) : (
             /* Collapsed Rail (Cukup logo saja, pepet ke kiri browser) */
@@ -599,6 +748,21 @@ export default function HomePage() {
                 <a
                   href={renderedResult.downloadUrl}
                   download={renderedResult.fileName}
+                  onClick={(e) => {
+                    const bridge = (window as unknown as {
+                      AndroidBridge?: { saveBase64Mp4: (b64: string, name: string) => void };
+                    }).AndroidBridge;
+                    if (bridge && renderedResult.blob) {
+                      e.preventDefault();
+                      const reader = new FileReader();
+                      reader.onloadend = () => {
+                        if (typeof reader.result === "string") {
+                          bridge.saveBase64Mp4(reader.result, renderedResult.fileName);
+                        }
+                      };
+                      reader.readAsDataURL(renderedResult.blob);
+                    }
+                  }}
                   className="w-full flex items-center justify-center gap-2 px-5 py-2 rounded-xl bg-gradient-to-r from-rose-400 to-pink-500 hover:from-rose-500 hover:to-pink-600 text-white font-medium text-xs sm:text-sm transition-all shadow-sm shadow-pink-200"
                 >
                   <Download className="w-4 h-4" />

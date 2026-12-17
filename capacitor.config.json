@@ -3,9 +3,7 @@
   "appName": "AznixRemotion",
   "webDir": "capacitor-web",
   "server": {
-    "androidScheme": "http",
-    "cleartext": true,
-    "allowNavigation": ["*"]
+    "androidScheme": "https"
   },
   "android": {
     "allowMixedContent": true

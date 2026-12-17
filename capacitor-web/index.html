@@ -1,193 +1,164 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AznixRemotion</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body {
-      min-height: 100vh;
-      background: #fff8f9;
-      color: #334155;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .card {
-      width: 100%;
-      max-width: 400px;
-      background: #ffffff;
-      border: 1px solid #fce7f3;
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 10px 30px rgba(244, 114, 182, 0.12);
-      text-align: center;
-    }
-    .badge {
-      display: inline-block;
-      background: #fdf2f8;
-      color: #db2777;
-      border: 1px solid #fbcfe8;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-    h1 { font-size: 20px; font-weight: 700; color: #1e293b; margin-bottom: 8px; }
-    p { font-size: 13px; color: #64748b; line-height: 1.5; margin-bottom: 16px; }
-    .spinner {
-      width: 34px; height: 34px;
-      border: 3px solid #fbcfe8;
-      border-top-color: #ec4899;
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-      margin: 12px auto 16px;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .hidden { display: none; }
-    label { display: block; text-align: left; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 6px; }
-    input {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #f9a8d4;
-      border-radius: 12px;
-      font-size: 14px;
-      color: #0f172a;
-      outline: none;
-      margin-bottom: 12px;
-    }
-    input:focus { border-color: #ec4899; box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.15); }
-    button {
-      width: 100%;
-      padding: 12px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(to right, #fb7185, #ec4899);
-      color: #fff;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    button:active { opacity: 0.9; }
-    .link-btn {
-      background: none;
-      color: #db2777;
-      font-size: 12px;
-      font-weight: 600;
-      margin-top: 8px;
-      padding: 6px;
-      text-decoration: underline;
-    }
-    .hint { font-size: 11px; color: #94a3b8; margin-top: 12px; text-align: left; line-height: 1.5; }
-    .error { font-size: 12px; color: #e11d48; margin-bottom: 12px; }
-  </style>
-</head>
-<body>
-  <div class="card">
-    <div class="badge">AznixRemotion Studio</div>
-    <div id="loadingView">
-      <div class="spinner"></div>
-      <h1 id="loadingTitle">Menghubungkan ke Server Render...</h1>
-      <p id="targetLabel"></p>
-      <button id="changeUrlBtn" class="link-btn" type="button">Ganti Alamat Server</button>
-    </div>
+<!DOCTYPE html><html lang="id"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="/_next/static/chunks/0xrw5l4a09yg8.css" data-precedence="next"/><link rel="preload" as="script" fetchPriority="low" href="/_next/static/chunks/0wfurka9errm3.js"/><script src="/_next/static/chunks/1x26dnhe--g_l.js" async=""></script><script src="/_next/static/chunks/0yz0oxanetv6p.js" async=""></script><script src="/_next/static/chunks/3r-okv0vpv6lc.js" async=""></script><script src="/_next/static/chunks/turbopack-2u1d16houkiyo.js" async=""></script><script src="/_next/static/chunks/3qfy96eoyh-ek.js" async=""></script><script src="/_next/static/chunks/2e6wzce5fyzen.js" async=""></script><script src="/_next/static/chunks/1aw1r8qojmks8.js" async=""></script><script src="/_next/static/chunks/3sxtqi-rbz3vs.js" async=""></script><title>AznixRemotion - Code to Video Generator</title><meta name="description" content="Transform your code snippets into stunning Remotion motion graphics videos."/><script src="/_next/static/chunks/0cz1d0mv5g_q7.js" noModule=""></script></head><body class="antialiased selection:bg-pink-200 selection:text-pink-900 bg-[#fff8f9] text-slate-700"><div hidden=""><!--$--><!--/$--></div><div class="min-h-screen flex flex-col bg-[#fff8f9] text-slate-700"><header class="border-b border-pink-100/80 bg-white/80 backdrop-blur sticky top-0 z-50"><div class="w-full px-4 sm:px-6 h-16 flex items-center justify-between"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-pink-400 to-rose-400 flex items-center justify-center text-white shadow-sm shadow-pink-200"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles lucide-stars w-5 h-5" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg></div><div><span class="font-semibold text-base tracking-tight text-slate-800">AznixRemotion</span><span class="text-[11px] text-pink-500 font-medium ml-2 px-2 py-0.5 rounded-full bg-pink-50 border border-pink-200/60">Studio</span></div></div><div class="flex items-center gap-3"><button class="flex items-center gap-2 px-5 py-2 rounded-xl font-medium text-sm transition-all shadow-sm bg-gradient-to-r from-rose-400 to-pink-500 hover:from-rose-500 hover:to-pink-600 text-white shadow-pink-200 active:scale-98"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-video w-4 h-4" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"></path><rect x="2" y="6" width="14" height="12" rx="2"></rect></svg><span>Render MP4</span></button></div></div></header><main class="w-full max-w-none pl-2 sm:pl-3 pr-3 sm:pr-6 py-4 w-full flex-1 flex flex-col lg:flex-row gap-4 items-start"><div class="transition-all duration-300 ease-in-out shrink-0 w-full lg:w-64 xl:w-72"><div class="bg-white border border-pink-100 shadow-sm shadow-pink-100/60 rounded-2xl p-4 space-y-4"><div class="flex items-center justify-between pb-1 border-b border-pink-50"><div class="w-7 h-7 rounded-lg bg-pink-50 flex items-center justify-center text-pink-500"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sliders-vertical lucide-sliders w-4 h-4" aria-hidden="true"><path d="M10 8h4"></path><path d="M12 21v-9"></path><path d="M12 8V3"></path><path d="M17 16h4"></path><path d="M19 12V3"></path><path d="M19 21v-5"></path><path d="M3 14h4"></path><path d="M5 10V3"></path><path d="M5 21v-7"></path></svg></div><button type="button" title="Sembunyikan Pengaturan" class="w-7 h-7 rounded-lg hover:bg-pink-50 text-slate-400 hover:text-pink-600 flex items-center justify-center transition-all"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left w-4 h-4" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button></div><div><label class="text-xs text-slate-500 block mb-1.5 font-medium">Rasio Video</label><div class="grid grid-cols-3 gap-1.5"><button type="button" title="16:9 Landscape" class="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl border text-xs font-medium transition-all bg-pink-50 border-pink-300 text-pink-700 shadow-xs font-semibold"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-monitor w-3.5 h-3.5" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line></svg><span>16:9</span></button><button type="button" title="9:16 Shorts" class="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl border text-xs font-medium transition-all bg-slate-50/60 border-slate-100 text-slate-500 hover:text-slate-800"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-smartphone w-3.5 h-3.5" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg><span>9:16</span></button><button type="button" title="1:1 Square" class="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl border text-xs font-medium transition-all bg-slate-50/60 border-slate-100 text-slate-500 hover:text-slate-800"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-square w-3.5 h-3.5" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect></svg><span>1:1</span></button></div></div><div><label class="text-xs text-slate-500 block mb-1.5 font-medium flex items-center justify-between"><span>Resolusi Render</span><span class="text-[10px] text-pink-600 bg-pink-50 px-1.5 py-0.5 rounded font-mono">⚡ Cepat</span></label><div class="grid grid-cols-3 gap-1"><button type="button" class="py-1.5 px-1 rounded-xl border text-xs font-medium transition-all flex items-center justify-center gap-1 bg-pink-50 border-pink-300 text-pink-700 font-semibold shadow-xs"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap w-3 h-3 text-amber-500" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"></path></svg><span>720p</span></button><button type="button" class="py-1.5 px-1 rounded-xl border text-xs font-medium transition-all flex items-center justify-center gap-1 bg-slate-50/60 border-slate-100 text-slate-500 hover:text-slate-800"><span>1080p</span></button><button type="button" class="py-1.5 px-1 rounded-xl border text-xs font-medium transition-all flex items-center justify-center gap-1 bg-slate-50/60 border-slate-100 text-slate-500 hover:text-slate-800"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles lucide-stars w-3 h-3 text-pink-500" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg><span>4K</span></button></div></div><div class="pt-1"><div class="flex justify-between text-xs text-slate-500 mb-1.5"><span class="font-medium">Durasi Video</span><span class="font-semibold text-pink-600 font-mono">6.0<!-- -->s (<!-- -->180<!-- --> f)</span></div><input type="range" min="2" max="60" step="1" class="w-full accent-pink-500 cursor-pointer" value="6"/></div><div class="pt-1"><label class="text-xs text-slate-500 block mb-1.5 font-medium">Frame Rate</label><div class="grid grid-cols-2 gap-2"><button type="button" class="py-1.5 rounded-xl border text-xs font-medium transition-all bg-pink-50 border-pink-300 text-pink-700 font-semibold shadow-xs">30 FPS</button><button type="button" class="py-1.5 rounded-xl border text-xs font-medium transition-all bg-slate-50/60 border-slate-100 text-slate-500 hover:text-slate-800">60 FPS</button></div></div><div class="pt-2 border-t border-pink-50"><button type="button" class="w-full flex items-center justify-between text-xs font-semibold text-slate-600 hover:text-pink-600 transition-colors py-1"><span>Advance Setting</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down w-4 h-4 transition-transform duration-200 text-slate-400" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div></div></div><div class="flex-1 w-full grid grid-cols-1 lg:grid-cols-12 gap-5 transition-all"><div class="lg:col-span-7 flex flex-col"><div class="bg-white border border-pink-100 shadow-sm shadow-pink-100/60 rounded-2xl p-4 sm:p-5 flex flex-col flex-1 h-full"><div class="flex items-center justify-between mb-3 pb-1 border-b border-pink-50"><div class="flex items-center gap-2 text-xs font-semibold text-slate-700 tracking-wide"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-code-xml lucide-code-2 w-4 h-4 text-pink-500" aria-hidden="true"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg><span>Kodingan Remotion</span></div><span class="text-xs text-slate-400 font-mono">164<!-- --> baris</span></div><textarea placeholder="Paste kode komponen Remotion di sini..." spellCheck="false" class="w-full h-full min-h-[440px] lg:min-h-[500px] bg-slate-950 text-pink-100 font-mono text-xs p-4 rounded-xl border border-pink-100 focus:outline-none focus:ring-2 focus:ring-pink-300/40 transition-all resize-y leading-relaxed">import React from &#x27;react&#x27;;
+import {
+  AbsoluteFill,
+  interpolate,
+  useCurrentFrame,
+  useVideoConfig,
+} from &#x27;remotion&#x27;;
 
-    <div id="configView" class="hidden">
-      <h1>Atur Server Render</h1>
-      <p>Masukkan URL Cloud Server (Hugging Face Spaces / VPS) atau IP lokal PC Anda.</p>
-      <div id="errorMsg" class="error hidden"></div>
-      <label for="serverUrlInput">Alamat Server Render (URL)</label>
-      <input id="serverUrlInput" type="url" placeholder="https://nama-space.hf.space" />
-      <button id="connectBtn">Hubungkan &amp; Buka Aplikasi</button>
-      <div class="hint">
-        <b>Cloud Gratis (PC boleh mati):</b><br/>
-        <code>https://username-aznix-remotion.hf.space</code><br/><br/>
-        <b>Lokal Wi-Fi (PC nyala):</b><br/>
-        <code>http://192.168.1.15:3001</code>
-      </div>
-    </div>
-  </div>
+export const HighwayDrive: React.FC = () =&gt; {
+  const frame = useCurrentFrame();
+  const { width, height, fps } = useVideoConfig();
 
-  <script>
-    const DEFAULT_URL = "http://192.168.1.15:3001";
-    const STORAGE_KEY = "aznix_server_url";
+  const time = frame / fps;
 
-    const loadingView = document.getElementById("loadingView");
-    const configView = document.getElementById("configView");
-    const loadingTitle = document.getElementById("loadingTitle");
-    const targetLabel = document.getElementById("targetLabel");
-    const serverUrlInput = document.getElementById("serverUrlInput");
-    const connectBtn = document.getElementById("connectBtn");
-    const changeUrlBtn = document.getElementById("changeUrlBtn");
-    const errorMsg = document.getElementById("errorMsg");
+  const mountainOffset = (frame * 1.5) % 1920;
+  const cityOffset = (frame * 4) % 1920;
+  const lampOffset = (frame * 18) % 640;
+  const roadLineOffset = (frame * 28) % 240;
 
-    let activeController = null;
+  const carBounce = Math.sin(frame * 0.45) * 2.5;
+  const carPitch = Math.sin(frame * 0.25) * 0.4;
+  const wheelRotation = (frame * 22) % 360;
 
-    function normalizeUrl(raw) {
-      let val = (raw || "").trim().replace(/\/+$/, "");
-      if (val && !/^https?:\/\//i.test(val)) {
-        val = "https://" + val;
-      }
-      return val || DEFAULT_URL;
-    }
+  const carX = interpolate(Math.sin(time * 0.8), [-1, 1], [340, 420]);
 
-    function showConfig(url, errText) {
-      if (activeController) {
-        activeController.abort();
-        activeController = null;
-      }
-      loadingView.classList.add("hidden");
-      configView.classList.remove("hidden");
-      serverUrlInput.value = url;
-      if (errText) {
-        errorMsg.textContent = errText;
-        errorMsg.classList.remove("hidden");
-      } else {
-        errorMsg.classList.add("hidden");
-      }
-    }
+  return (
+    &lt;AbsoluteFill style={{ backgroundColor: &#x27;#0f172a&#x27;, overflow: &#x27;hidden&#x27; }}&gt;
+      &lt;svg
+        viewBox=&quot;0 0 1920 1080&quot;
+        width={width}
+        height={height}
+        style={{ width: &#x27;100%&#x27;, height: &#x27;100%&#x27; }}
+      &gt;
+        &lt;defs&gt;
+          &lt;linearGradient id=&quot;skyGrad&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;
+            &lt;stop offset=&quot;0%&quot; stopColor=&quot;#0f172a&quot; /&gt;
+            &lt;stop offset=&quot;45%&quot; stopColor=&quot;#312e81&quot; /&gt;
+            &lt;stop offset=&quot;75%&quot; stopColor=&quot;#be185d&quot; /&gt;
+            &lt;stop offset=&quot;100%&quot; stopColor=&quot;#f97316&quot; /&gt;
+          &lt;/linearGradient&gt;
 
-    async function tryConnect(url) {
-      loadingView.classList.remove("hidden");
-      configView.classList.add("hidden");
-      errorMsg.classList.add("hidden");
+          &lt;linearGradient id=&quot;sunGrad&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;
+            &lt;stop offset=&quot;0%&quot; stopColor=&quot;#fef08a&quot; /&gt;
+            &lt;stop offset=&quot;100%&quot; stopColor=&quot;#f97316&quot; /&gt;
+          &lt;/linearGradient&gt;
 
-      const isCloud = url.startsWith("https://");
-      const timeoutMs = isCloud ? 15000 : 3500;
-      loadingTitle.textContent = isCloud
-        ? "Menghubungkan ke Cloud Server..."
-        : "Menghubungkan ke Server Lokal...";
-      targetLabel.textContent = url;
+          &lt;linearGradient id=&quot;roadGrad&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;
+            &lt;stop offset=&quot;0%&quot; stopColor=&quot;#1e293b&quot; /&gt;
+            &lt;stop offset=&quot;100%&quot; stopColor=&quot;#0a0f1d&quot; /&gt;
+          &lt;/linearGradient&gt;
 
-      activeController = new AbortController();
-      const timer = setTimeout(() => activeController && activeController.abort(), timeoutMs);
+          &lt;linearGradient id=&quot;headlightBeam&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;1&quot; y2=&quot;0&quot;&gt;
+            &lt;stop offset=&quot;0%&quot; stopColor=&quot;#fef08a&quot; stopOpacity=&quot;0.7&quot; /&gt;
+            &lt;stop offset=&quot;100%&quot; stopColor=&quot;#fef08a&quot; stopOpacity=&quot;0&quot; /&gt;
+          &lt;/linearGradient&gt;
 
-      try {
-        await fetch(url, { mode: "no-cors", cache: "no-store", signal: activeController.signal });
-        clearTimeout(timer);
-        localStorage.setItem(STORAGE_KEY, url);
-        window.location.replace(url);
-      } catch (err) {
-        clearTimeout(timer);
-        showConfig(url, "Tidak dapat terhubung ke " + url);
-      }
-    }
+          &lt;filter id=&quot;glow&quot; x=&quot;-50%&quot; y=&quot;-50%&quot; width=&quot;200%&quot; height=&quot;200%&quot;&gt;
+            &lt;feGaussianBlur stdDeviation=&quot;12&quot; result=&quot;blur&quot; /&gt;
+            &lt;feMerge&gt;
+              &lt;feMergeNode in=&quot;blur&quot; /&gt;
+              &lt;feMergeNode in=&quot;SourceGraphic&quot; /&gt;
+            &lt;/feMerge&gt;
+          &lt;/filter&gt;
+        &lt;/defs&gt;
 
-    changeUrlBtn.addEventListener("click", () => {
-      const current = normalizeUrl(localStorage.getItem(STORAGE_KEY) || DEFAULT_URL);
-      showConfig(current, "");
-    });
+        {/* Langit &amp; Matahari */}
+        &lt;rect width=&quot;1920&quot; height=&quot;640&quot; fill=&quot;url(#skyGrad)&quot; /&gt;
+        &lt;circle cx=&quot;960&quot; cy=&quot;460&quot; r=&quot;140&quot; fill=&quot;url(#sunGrad)&quot; filter=&quot;url(#glow)&quot; /&gt;
 
-    connectBtn.addEventListener("click", () => {
-      const nextUrl = normalizeUrl(serverUrlInput.value);
-      tryConnect(nextUrl);
-    });
+        {/* Pegunungan */}
+        &lt;g transform={`translate(${-mountainOffset}, 0)`}&gt;
+          &lt;path
+            d=&quot;M 0,540 Q 240,410 480,540 T 960,540 T 1440,540 T 1920,540 T 2400,540 T 2880,540 T 3360,540 T 3840,540 L 3840,640 L 0,640 Z&quot;
+            fill=&quot;#1e1b4b&quot;
+            opacity=&quot;0.85&quot;
+          /&gt;
+        &lt;/g&gt;
 
-    const savedUrl = normalizeUrl(localStorage.getItem(STORAGE_KEY) || DEFAULT_URL);
-    tryConnect(savedUrl);
-  </script>
-</body>
-</html>
+        {/* Gedung Kota */}
+        &lt;g transform={`translate(${-cityOffset}, 0)`}&gt;
+          {Array.from({ length: 40 }).map((_, i) =&gt; (
+            &lt;rect
+              key={i}
+              x={i * 100}
+              y={580 - (70 + ((i * 37) % 110))}
+              width={75}
+              height={120}
+              fill=&quot;#13182b&quot;
+              opacity=&quot;0.95&quot;
+            /&gt;
+          ))}
+        &lt;/g&gt;
+
+        {/* Aspal */}
+        &lt;rect x=&quot;0&quot; y=&quot;580&quot; width=&quot;1920&quot; height=&quot;500&quot; fill=&quot;url(#roadGrad)&quot; /&gt;
+        &lt;line x1=&quot;0&quot; y1=&quot;620&quot; x2=&quot;1920&quot; y2=&quot;620&quot; stroke=&quot;#eab308&quot; strokeWidth=&quot;6&quot; opacity=&quot;0.8&quot; /&gt;
+        &lt;line x1=&quot;0&quot; y1=&quot;920&quot; x2=&quot;1920&quot; y2=&quot;920&quot; stroke=&quot;#f8fafc&quot; strokeWidth=&quot;6&quot; opacity=&quot;0.7&quot; /&gt;
+
+        {/* Marka Jalan */}
+        &lt;g transform={`translate(${-roadLineOffset}, 0)`}&gt;
+          {Array.from({ length: 16 }).map((_, i) =&gt; (
+            &lt;rect
+              key={i}
+              x={i * 240}
+              y=&quot;760&quot;
+              width=&quot;130&quot;
+              height=&quot;10&quot;
+              fill=&quot;#ffffff&quot;
+              opacity=&quot;0.85&quot;
+              rx=&quot;4&quot;
+            /&gt;
+          ))}
+        &lt;/g&gt;
+
+        {/* Lampu Jalan */}
+        &lt;g transform={`translate(${-lampOffset}, 0)`}&gt;
+          {Array.from({ length: 6 }).map((_, i) =&gt; (
+            &lt;g key={i} transform={`translate(${i * 640}, 0)`}&gt;
+              &lt;line x1=&quot;600&quot; y1=&quot;600&quot; x2=&quot;600&quot; y2=&quot;380&quot; stroke=&quot;#64748b&quot; strokeWidth=&quot;7&quot; /&gt;
+              &lt;path d=&quot;M 600,380 Q 600,340 640,340 L 680,340&quot; fill=&quot;none&quot; stroke=&quot;#64748b&quot; strokeWidth=&quot;6&quot; /&gt;
+              &lt;circle cx=&quot;680&quot; cy=&quot;344&quot; r=&quot;8&quot; fill=&quot;#fef08a&quot; filter=&quot;url(#glow)&quot; /&gt;
+            &lt;/g&gt;
+          ))}
+        &lt;/g&gt;
+
+        {/* Mobil */}
+        &lt;g transform={`translate(${carX}, ${630 + carBounce}) rotate(${carPitch}, 180, 70)`}&gt;
+          &lt;polygon points=&quot;340,75 340,95 860,190 860,0&quot; fill=&quot;url(#headlightBeam)&quot; /&gt;
+          &lt;ellipse cx=&quot;170&quot; cy=&quot;115&quot; rx=&quot;190&quot; ry=&quot;16&quot; fill=&quot;#000000&quot; opacity=&quot;0.65&quot; /&gt;
+          &lt;path d=&quot;M 10,95 L 30,65 L 85,55 L 140,20 L 250,20 L 295,55 L 340,65 L 345,95 Z&quot; fill=&quot;#e11d48&quot; /&gt;
+          &lt;path d=&quot;M 145,25 L 245,25 L 280,55 L 105,55 Z&quot; fill=&quot;#0f172a&quot; /&gt;
+          &lt;path d=&quot;M 160,28 L 220,28 L 205,52 L 145,52 Z&quot; fill=&quot;#38bdf8&quot; opacity=&quot;0.4&quot; /&gt;
+          &lt;rect x=&quot;0&quot; y=&quot;45&quot; width=&quot;25&quot; height=&quot;6&quot; fill=&quot;#be123c&quot; rx=&quot;2&quot; /&gt;
+          &lt;line x1=&quot;12&quot; y1=&quot;51&quot; x2=&quot;12&quot; y2=&quot;65&quot; stroke=&quot;#be123c&quot; strokeWidth=&quot;4&quot; /&gt;
+          &lt;line x1=&quot;25&quot; y1=&quot;75&quot; x2=&quot;335&quot; y2=&quot;75&quot; stroke=&quot;#be123c&quot; strokeWidth=&quot;3&quot; /&gt;
+          &lt;rect x=&quot;8&quot; y=&quot;70&quot; width=&quot;8&quot; height=&quot;12&quot; fill=&quot;#ef4444&quot; rx=&quot;2&quot; filter=&quot;url(#glow)&quot; /&gt;
+          &lt;polygon points=&quot;338,70 345,72 345,84 338,82&quot; fill=&quot;#fef08a&quot; filter=&quot;url(#glow)&quot; /&gt;
+
+          {/* Roda Belakang */}
+          &lt;g transform=&quot;translate(75, 95)&quot;&gt;
+            &lt;circle cx=&quot;0&quot; cy=&quot;0&quot; r=&quot;26&quot; fill=&quot;#0f172a&quot; stroke=&quot;#334155&quot; strokeWidth=&quot;4&quot; /&gt;
+            &lt;circle cx=&quot;0&quot; cy=&quot;0&quot; r=&quot;14&quot; fill=&quot;#94a3b8&quot; /&gt;
+            &lt;g transform={`rotate(${wheelRotation})`}&gt;
+              &lt;line x1=&quot;-12&quot; y1=&quot;0&quot; x2=&quot;12&quot; y2=&quot;0&quot; stroke=&quot;#0f172a&quot; strokeWidth=&quot;3&quot; /&gt;
+              &lt;line x1=&quot;0&quot; y1=&quot;-12&quot; x2=&quot;0&quot; y2=&quot;12&quot; stroke=&quot;#0f172a&quot; strokeWidth=&quot;3&quot; /&gt;
+            &lt;/g&gt;
+          &lt;/g&gt;
+
+          {/* Roda Depan */}
+          &lt;g transform=&quot;translate(275, 95)&quot;&gt;
+            &lt;circle cx=&quot;0&quot; cy=&quot;0&quot; r=&quot;26&quot; fill=&quot;#0f172a&quot; stroke=&quot;#334155&quot; strokeWidth=&quot;4&quot; /&gt;
+            &lt;circle cx=&quot;0&quot; cy=&quot;0&quot; r=&quot;14&quot; fill=&quot;#94a3b8&quot; /&gt;
+            &lt;g transform={`rotate(${wheelRotation})`}&gt;
+              &lt;line x1=&quot;-12&quot; y1=&quot;0&quot; x2=&quot;12&quot; y2=&quot;0&quot; stroke=&quot;#0f172a&quot; strokeWidth=&quot;3&quot; /&gt;
+              &lt;line x1=&quot;0&quot; y1=&quot;-12&quot; x2=&quot;0&quot; y2=&quot;12&quot; stroke=&quot;#0f172a&quot; strokeWidth=&quot;3&quot; /&gt;
+            &lt;/g&gt;
+          &lt;/g&gt;
+        &lt;/g&gt;
+      &lt;/svg&gt;
+    &lt;/AbsoluteFill&gt;
+  );
+};
+
+export default HighwayDrive;</textarea></div></div><div class="lg:col-span-5 flex flex-col gap-4"><div class="bg-white border border-pink-100 shadow-sm shadow-pink-100/60 rounded-2xl p-4 sm:p-5 flex flex-col flex-1 items-center justify-center"><div class="w-full flex items-center justify-between mb-3 px-1 pb-1 border-b border-pink-50"><div class="flex items-center gap-2 text-xs font-semibold text-slate-700 tracking-wide"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play w-4 h-4 text-pink-500" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg><span>Live Video Preview</span></div><span class="text-[11px] text-pink-600 font-medium bg-pink-50 px-2 py-0.5 rounded-full border border-pink-200/60">Interactive</span></div><!--$!--><template data-dgst=""></template><div class="w-full h-80 flex items-center justify-center bg-pink-50/40 rounded-2xl border border-pink-100 text-pink-400"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-refresh-cw w-5 h-5 animate-spin mr-2" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg> Memuat Player...</div><!--/$--></div></div></div></main></div><!--$--><!--/$--><script id="_R_">(globalThis["TURBOPACK"] || (globalThis["TURBOPACK"] = [])).push({"otherChunks":["static/chunks/0wfurka9errm3.js","static/chunks/1x26dnhe--g_l.js","static/chunks/0yz0oxanetv6p.js","static/chunks/3r-okv0vpv6lc.js"],"runtimeModuleIds":[94553]});</script><script src="/_next/static/chunks/0wfurka9errm3.js" async=""></script><script>(self.__next_f=self.__next_f||[]).push([0])</script><script>self.__next_f.push([1,"1:\"$Sreact.fragment\"\n2:\"/_next/static/chunks/3qfy96eoyh-ek.js\"\n3:I[39756,[\"$2\"],\"default\"]\n4:I[37457,[\"$2\"],\"default\"]\n6:I[47257,[\"$2\"],\"ClientPageRoot\"]\n7:\"/_next/static/chunks/2e6wzce5fyzen.js\"\n8:\"/_next/static/chunks/1aw1r8qojmks8.js\"\n9:\"/_next/static/chunks/3sxtqi-rbz3vs.js\"\na:I[52683,[\"$2\",\"$7\",\"$8\",\"$9\"],\"default\"]\nd:I[97367,[\"$2\"],\"OutletBoundary\"]\ne:\"$Sreact.suspense\"\n10:\"ViewportBoundary\"\n11:I[97367,[\"$2\"],\"$10\"]\n13:\"MetadataBoundary\"\n14:I[97367,[\"$2\"],\"$13\"]\n16:I[68027,[\"$2\"],\"default\",1]\n:HL[\"/_next/static/chunks/0xrw5l4a09yg8.css\",\"style\"]\n5:[[\"children\",{\"s\":\"__PAGE__\",\"h\":512,\"d\":{\"r\":[\"$\",\"$1\",\"c\",{\"children\":[[\"$\",\"$L6\",null,{\"Component\":\"$a\",\"serverProvidedParams\":{\"searchParams\":{},\"params\":{},\"promises\":[\"$@b\",\"$@c\"]}}],[[\"$\",\"script\",\"script-0\",{\"src\":\"/_next/static/chunks/2e6wzce5fyzen.js\",\"async\":true,\"nonce\":\"$undefined\"}],[\"$\",\"script\",\"script-1\",{\"src\":\"/_next/static/chunks/1aw1r8qojmks8.js\",\"async\":true,\"nonce\":\"$undefined\"}],[\"$\",\"script\",\"script-2\",{\"src\":\"/_next/static/chunks/3sxtqi-rbz3vs.js\",\"async\":true,\"nonce\":\"$undefined\"}]],[\"$\",\"$Ld\",null,{\"children\":[\"$\",\"$e\",null,{\"name\":\"Next.MetadataOutlet\",\"children\":\"$@f\"}]}]]}],\"p\":false,\"v\":null}}]]\n0:{\"P\":null,\"c\":[\"\",\"\"],\"q\":\"\",\"i\":false,\"t\":{\"t\":{\"s\":\"\",\"h\":528,\"d\":{\"r\":[\"$\",\"$1\",\"c\",{\"children\":[[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/chunks/0xrw5l4a09yg8.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}],[\"$\",\"script\",\"script-0\",{\"src\":\"/_next/static/chunks/3qfy96eoyh-ek.js\",\"async\":true,\"nonce\":\"$undefined\"}]],[\"$\",\"html\",null,{\"lang\":\"id\",\"children\":[\"$\",\"body\",null,{\"className\":\"antialiased selection:bg-pink-200 selection:text-pink-900 bg-[#fff8f9] text-slate-700\",\"children\":[\"$\",\"$L3\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L4\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":[[[\"$\",\"title\",null,{\"children\":\"404: This page could not be found.\"}],[\"$\",\"div\",null,{\"style\":{\"fontFamily\":\"system-ui,\\\"Segoe UI\\\",Roboto,Helvetica,Arial,sans-serif,\\\"Apple Color Emoji\\\",\\\"Segoe UI Emoji\\\"\",\"height\":\"100vh\",\"textAlign\":\"center\",\"display\":\"flex\",\"flexDirection\":\"column\",\"alignItems\":\"center\",\"justifyContent\":\"center\"},\"children\":[\"$\",\"div\",null,{\"children\":[[\"$\",\"style\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}\"}}],[\"$\",\"h1\",null,{\"className\":\"next-error-h1\",\"style\":{\"display\":\"inline-block\",\"margin\":\"0 20px 0 0\",\"padding\":\"0 23px 0 0\",\"fontSize\":24,\"fontWeight\":500,\"verticalAlign\":\"top\",\"lineHeight\":\"49px\"},\"children\":404}],[\"$\",\"div\",null,{\"style\":{\"display\":\"inline-block\"},\"children\":[\"$\",\"h2\",null,{\"style\":{\"fontSize\":14,\"fontWeight\":400,\"lineHeight\":\"49px\",\"margin\":0},\"children\":\"This page could not be found.\"}]}]]}]}]],[]],\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]}]}]]}],\"p\":false,\"v\":null},\"c\":\"$Q5\"},\"h\":{\"r\":[\"$\",\"$1\",\"h\",{\"children\":[null,[\"$\",\"$L11\",null,{\"children\":\"$L12\"}],[\"$\",\"$L14\",null,{\"children\":[[\"$\",\"div\",null,{\"hidden\":true,\"children\":[\"$\",\"$e\",null,{\"name\":\"Next.Metadata\",\"children\":\"$L15\"}]}],null]}],null]}],\"p\":false,\"v\":null}},\"m\":\"$undefined\",\"G\":[\"$16\",[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/chunks/0xrw5l4a09yg8.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}]]],\"S\":true,\"r\":\"$undefined\",\"s\":\"$undefined\",\"a\":\"$undefined\",\"l\":\"$undefined\",\"p\":\"$undefined\",\"d\":\"$undefined\",\"b\":\"ixl0Q2ye2HcE46NiDnDts\"}\nb:{}\nc:\"$5:0:1:d:r:props:children:0:props:serverProvidedParams:params\"\n12:[[\"$\",\"meta\",\"0\",{\"charSet\":\"utf-8\"}],[\"$\",\"meta\",\"1\",{\"name\":\"viewport\",\"content\":\"width=device-width, initial-scale=1\"}]]\nf:null\n15:[[\"$\",\"title\",\"0\",{\"children\":\"AznixRemotion - Code to Video Generator\"}],[\"$\",\"meta\",\"1\",{\"name\":\"description\",\"content\":\"Transform your code snippets into stunning Remotion motion graphics videos.\"}]]\n"])</script></body></html>
